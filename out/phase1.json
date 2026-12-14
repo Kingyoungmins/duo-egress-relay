@@ -1,0 +1,32 @@
+{
+ "started": "2026-12-14T17:15:00Z",
+ "egress": {
+  "https://api.ipify.org": {
+   "status": 200,
+   "body": "3.42.157.128"
+  }
+ },
+ "steps": [
+  {
+   "detail": {
+    "https://api.ipify.org": {
+     "status": 200,
+     "body": "3.42.157.128"
+    }
+   },
+   "step": "egress",
+   "ts": "17:15:00"
+  },
+  {
+   "result": "ERR TimeoutError('timed out')",
+   "step": "tcp_members",
+   "ts": "17:15:12"
+  }
+ ],
+ "spray": [],
+ "members_pages": [],
+ "www_pages": [],
+ "cookiejar": {},
+ "tcp_members": "ERR TimeoutError('timed out')",
+ "branch": "runner_band_blocked_tcp"
+}
