@@ -3,22 +3,27 @@ on:
   workflow_dispatch:
     inputs:
       minutes:
-        description: relay lifetime in minutes
-        default: '16'
+        description: (unused, one-shot)
+        default: '5'
 permissions:
   contents: write
 jobs:
   relay:
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: relay
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          GH_REF: ${{ github.ref_name }}
-          RELAY_MINUTES: ${{ inputs.minutes }}
+      - name: python version
+        run: python3 --version
+      - name: phase1 stdlib one-shot
         run: |
-          python3 -c "import requests; print('requests ok', requests.__version__)"
-          python3 runner.py
+          python3 phase1_std.py || echo "PHASE1_EXIT_NONZERO $?"
+      - name: commit results
+        run: |
+          mkdir -p out
+          test -f out/phase1.json || echo '{"missing":true}' > out/phase1.json
+          git config user.name relay-bot
+          git config user.email relay-bot@example.com
+          git add -f out/phase1.json
+          git commit -m "phase1 std out" || echo "nothing to commit"
+          git push || echo "PUSH_FAILED"
